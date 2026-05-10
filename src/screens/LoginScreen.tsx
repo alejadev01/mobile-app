@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 
 import {
-  View,
+  SafeAreaView,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
-  StyleSheet,
-  SafeAreaView,
-  StatusBar,
+  View,
 } from 'react-native';
 
 import { useNavigation } from '@react-navigation/native';
@@ -19,8 +20,9 @@ const LoginScreen = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
+  // LOGIN -> HOME
   const handleLogin = () => {
-    console.log('Login pressed');
+    navigation.navigate('HomeScreen' as never);
   };
 
   return (
@@ -29,81 +31,88 @@ const LoginScreen = () => {
 
       <StatusBar barStyle="light-content" />
 
-      {/* HEADER */}
-      <View style={styles.header}>
+      <ScrollView
+        contentContainerStyle={styles.scrollContainer}
+        showsVerticalScrollIndicator={false}
+      >
 
-        <Text style={styles.bankName}>
-          NovaBank
-        </Text>
+        {/* HEADER */}
+        <View style={styles.header}>
 
-        <Text style={styles.subtitle}>
-          Secure Mobile Banking
-        </Text>
-
-      </View>
-
-      {/* CARD */}
-      <View style={styles.card}>
-
-        <Text style={styles.title}>
-          Welcome Back
-        </Text>
-
-        {/* EMAIL */}
-        <Text style={styles.label}>
-          Email
-        </Text>
-
-        <TextInput
-          style={styles.input}
-          placeholder="Enter your email"
-          placeholderTextColor="#94A3B8"
-          keyboardType="email-address"
-          autoCapitalize="none"
-          value={email}
-          onChangeText={setEmail}
-        />
-
-        {/* PASSWORD */}
-        <Text style={styles.label}>
-          Password
-        </Text>
-
-        <TextInput
-          style={styles.input}
-          placeholder="Enter your password"
-          placeholderTextColor="#94A3B8"
-          secureTextEntry
-          value={password}
-          onChangeText={setPassword}
-        />
-
-        {/* LOGIN BUTTON */}
-        <TouchableOpacity
-          style={styles.loginButton}
-          onPress={handleLogin}
-        >
-
-          <Text style={styles.loginButtonText}>
-            Login
+          <Text style={styles.bankName}>
+            NovaBank
           </Text>
 
-        </TouchableOpacity>
-
-        {/* REGISTER */}
-        <TouchableOpacity
-          onPress={() =>
-            navigation.navigate('RegisterScreen' as never)
-          }
-        >
-
-          <Text style={styles.registerText}>
-            I don't have an account
+          <Text style={styles.subtitle}>
+            Secure Mobile Banking
           </Text>
 
-        </TouchableOpacity>
+        </View>
 
-      </View>
+        {/* CARD */}
+        <View style={styles.card}>
+
+          <Text style={styles.title}>
+            Welcome Back
+          </Text>
+
+          {/* EMAIL */}
+          <Text style={styles.label}>
+            Email
+          </Text>
+
+          <TextInput
+            style={styles.input}
+            placeholder="Enter your email"
+            placeholderTextColor="#94A3B8"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            value={email}
+            onChangeText={setEmail}
+          />
+
+          {/* PASSWORD */}
+          <Text style={styles.label}>
+            Password
+          </Text>
+
+          <TextInput
+            style={styles.input}
+            placeholder="Enter your password"
+            placeholderTextColor="#94A3B8"
+            secureTextEntry
+            value={password}
+            onChangeText={setPassword}
+          />
+
+          {/* LOGIN BUTTON */}
+          <TouchableOpacity
+            style={styles.loginButton}
+            onPress={handleLogin}
+          >
+
+            <Text style={styles.loginButtonText}>
+              Login
+            </Text>
+
+          </TouchableOpacity>
+
+          {/* REGISTER */}
+          <TouchableOpacity
+            onPress={() =>
+              navigation.navigate('RegisterScreen' as never)
+            }
+          >
+
+            <Text style={styles.registerText}>
+              I don't have an account
+            </Text>
+
+          </TouchableOpacity>
+
+        </View>
+
+      </ScrollView>
 
     </SafeAreaView>
   );
@@ -116,6 +125,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#0F172A',
+  },
+
+  scrollContainer: {
+    flexGrow: 1,
   },
 
   header: {
@@ -143,6 +156,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 40,
     borderTopRightRadius: 40,
     padding: 30,
+    minHeight: 700,
   },
 
   title: {
@@ -196,7 +210,7 @@ const styles = StyleSheet.create({
   registerText: {
     textAlign: 'center',
     marginTop: 28,
-    color: '#2563EB',
+    color: '#000000',
     fontSize: 15,
     fontWeight: '600',
   },
